@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oshirohiroki.github.io/sitemap.xml
+Sitemap: https://hirokioshiro.github.io/ai_coding_guide/sitemap.xml

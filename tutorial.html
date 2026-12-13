@@ -7,15 +7,15 @@
 <meta name="description" content="Claude Codeを使って、日報作成ツールをゼロから作りGitHub Pagesで公開するまでのハンズオンチュートリアル。インストールからデプロイまで、すべての手順を初学者向けに解説。">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1a1a1a">
-<link rel="canonical" href="https://oshirohiroki.github.io/tutorial.html">
+<link rel="canonical" href="https://hirokioshiro.github.io/ai_coding_guide/tutorial.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="はじめてのAIコーディング — 日報作成ツールを作ろう">
 <meta property="og:description" content="Claude Codeで日報ツールをゼロから作り、GitHub Pagesで公開するまでのハンズオンチュートリアル。">
 <meta property="og:site_name" content="AI Coding Companion Guide">
-<meta property="og:url" content="https://oshirohiroki.github.io/tutorial.html">
-<meta property="og:image" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
-<meta property="og:image:secure_url" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
+<meta property="og:url" content="https://hirokioshiro.github.io/ai_coding_guide/tutorial.html">
+<meta property="og:image" content="https://hirokioshiro.github.io/ai_coding_guide/assets/images/ogp-default.svg">
+<meta property="og:image:secure_url" content="https://hirokioshiro.github.io/ai_coding_guide/assets/images/ogp-default.svg">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="はじめてのAIコーディング — 日報作成ツールを作ろう">
 <meta name="twitter:description" content="Claude Codeで日報ツールをゼロから作り、GitHub Pagesで公開するまでのハンズオンチュートリアル。">
-<meta name="twitter:image" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
+<meta name="twitter:image" content="https://hirokioshiro.github.io/ai_coding_guide/assets/images/ogp-default.svg">
 <meta name="twitter:image:alt" content="AI Coding Companion Guide — はじめてのAIコーディング チュートリアル">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -380,22 +380,23 @@
   <p>Claude CodeとGitHubを使うために、以下の2つのアカウントが必要です。すでに持っている場合はStep 1に進んでください。</p>
 
   <h3>1. Anthropicアカウント（Claude用）</h3>
-  <p>Claude Codeを使うには、Anthropicのアカウントと<strong>有料プラン</strong>（Pro以上）またはAPIクレジットが必要です。</p>
+  <p>Claude Codeを使うには、Anthropicのアカウントと<strong>有料プラン</strong>（Pro、Max、Team、Enterpriseなど）、またはClaude Console（API利用、前払いクレジット）のアカウントが必要です。</p>
   <ul class="checklist" data-group="accounts">
     <li>
       <span class="q"><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> でアカウントを作成する</span>
       <span class="hint">メールアドレスまたはGoogleアカウントでサインアップ</span>
     </li>
     <li>
-      <span class="q">Claude ProまたはMaxプランに加入する（月額$20〜）</span>
-      <span class="hint">Free プランではClaude Codeは利用できない。あるいはAPI利用（従量課金）でも可</span>
+      <span class="q">Claude ProまたはMaxプランに加入する（Proは月払いで月額$20）</span>
+      <span class="hint">無料（Free）プランにはClaude Codeが含まれない。あるいはAPI利用（従量課金）でも可。料金は変更されることがあるため claude.com/pricing で確認する</span>
     </li>
   </ul>
 
   <div class="callout info">
     <div class="callout-title">💡 プランの選び方</div>
     <p class="text-sm" style="margin-bottom:0;">
-      学習目的ならClaude Pro（月額$20）で十分です。APIの従量課金を選ぶ場合は、<a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> でAPIキーを取得し、クレジットをチャージしてください。このチュートリアルの日報ツール開発で使用するAPI費用は数百円程度です。
+      学習目的ならClaude Proから始めるのが手軽です。APIの従量課金を選ぶ場合は、Claude Console（<a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>）でクレジットをチャージしてください。従量課金の費用は、やり取りの量や使うモデルによって変わります。
+      <br>なお、業務で使う場合のプランの選び方（学習利用やデータ保持の違い）は、<a href="index.html#security">本編の「情報管理」</a>を参照してください。
     </p>
   </div>
 
@@ -413,17 +414,9 @@
 <section class="section" id="step1">
   <div class="section-num">STEP 1</div>
   <h2>ツールのインストール</h2>
-  <p class="section-subtitle">Node.js → Claude Code → VS Code → Git → gh CLI の順に入れていく <span class="time-est">⏱ 15–30分</span></p>
+  <p class="section-subtitle">Claude Code → VS Code → Git → gh CLI の順に入れていく <span class="time-est">⏱ 15–30分</span></p>
 
   <p>開発に必要なツールを順番にインストールします。各ツールが何のために必要かも簡単に説明します。</p>
-
-  <!-- Node.js -->
-  <h3>1-1. Node.js のインストール</h3>
-  <p><strong>Node.js</strong>（ノードジェイエス）は、JavaScriptをパソコン上で実行するための環境です。Claude Code自体がNode.jsで動いているため、先にインストールが必要です。</p>
-
-  <p><a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> にアクセスし、<strong>LTS版</strong>（長期サポート版）をダウンロードしてインストールしてください。</p>
-
-  <p>インストールが完了したら、ターミナルを開いて以下のコマンドで確認します。</p>
 
   <div class="callout tip">
     <div class="callout-title">💡 ターミナルの開き方</div>
@@ -433,27 +426,25 @@
     </p>
   </div>
 
-  <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>node --version</div>
+  <!-- Claude Code -->
+  <h3>1-1. Claude Code のインストール</h3>
+  <p><strong>Claude Code</strong>はターミナルで動くAIコーディングツール（AIエージェント）です。公式ドキュメントが推奨する<strong>ネイティブインストーラ</strong>でインストールします。以前の手順で必要だったNode.jsは、この方法では不要です。</p>
 
-  <div class="output-example">
-    <code class="font-mono" style="font-size:12px;">v22.x.x</code>（数字は異なっていてOK。v18以上であれば問題なし）
-  </div>
-
-  <div class="trouble">
-    <code class="font-mono" style="font-size:12px;">command not found: node</code> と表示された場合、ターミナルを一度閉じて開き直してください。それでもダメな場合は、Node.jsのインストーラをもう一度実行してみてください。
-  </div>
+  <p><strong>Mac</strong>：ターミナルで以下を実行します。</p>
+  <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>curl -fsSL https://claude.ai/install.sh | bash</div>
 
   <div class="win-note">
-    Node.jsのインストーラは Windows / Mac 共通で <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> からダウンロードできます。Windowsでは <code class="font-mono" style="font-size:11px;">.msi</code> 形式のインストーラを使ってください。インストール後は<strong>PowerShellを管理者として実行</strong>して確認してください。
+    PowerShellで <code class="font-mono" style="font-size:11px;">irm https://claude.ai/install.ps1 | iex</code> を実行します。<strong>管理者として実行する必要はありません</strong>。Windowsでは、Claude Codeがコマンドを実行するために Git for Windows を入れておくことが推奨されています（後の「1-3. Git のインストール」で入れます）。
   </div>
 
-  <!-- Claude Code -->
-  <h3>1-2. Claude Code のインストール</h3>
-  <p><strong>Claude Code</strong>はターミナルで動くAIコーディングツールです。<span class="term" tabindex="0" data-tip="Node.jsに付属するツール。パッケージ（機能の部品）を簡単にインストールできる">npm</span>という（Node.jsに付属する）パッケージ管理ツールでインストールします。</p>
+  <div class="callout warn">
+    <div class="callout-title">⚠ インターネットから取得したスクリプトを実行するということ</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      上のコマンドは、ダウンロードしたインストール用のスクリプトをそのまま実行します。実行してよいのは、提供元の公式ドキュメント（<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">code.claude.com/docs</a>）に載っているコマンドだけ、と覚えておいてください。ブログやSNSで見かけた似たコマンドを確認せずに実行するのは危険です。インストール方法は変わることがあるため、うまくいかない場合も公式ドキュメントの最新の手順を確認してください。
+    </p>
+  </div>
 
-  <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>npm install -g @anthropic-ai/claude-code</div>
-
-  <p>インストールが終わったら、確認します：</p>
+  <p>インストールが終わったら、ターミナルを一度閉じて開き直し、確認します：</p>
   <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>claude --version</div>
 
   <div class="output-example">
@@ -469,16 +460,12 @@
   <div class="cmd" onclick="copyCmd(this)"><span class="prompt">&gt; </span>/exit</div>
 
   <div class="trouble">
-    <code class="font-mono" style="font-size:12px;">npm: permission denied</code> と出た場合（Mac）：<br>
-    <code class="font-mono" style="font-size:12px;">sudo npm install -g @anthropic-ai/claude-code</code> で再実行してください（パスワード入力を求められます）。
-  </div>
-
-  <div class="win-note">
-    Windowsでは、PowerShellを<strong>管理者として実行</strong>してからインストールコマンドを実行してください。右クリック →「管理者として実行」で開けます。
+    <code class="font-mono" style="font-size:12px;">command not found: claude</code> と表示された場合は、ターミナルを閉じて開き直してください。それでも解決しない場合は、公式ドキュメントのトラブルシューティングを確認してください。<br>
+    また、npm（<span class="term" tabindex="0" data-tip="Node.jsに付属するツール。パッケージ（機能の部品）を簡単にインストールできる">npm</span>）でインストールする方法もありますが、その場合も <code class="font-mono" style="font-size:12px;">sudo</code> は使わないでください。公式ドキュメントは、<code class="font-mono" style="font-size:12px;">sudo npm install -g</code> は権限の問題やセキュリティ上のリスクにつながるとして使わないよう明記しています。
   </div>
 
   <!-- VS Code -->
-  <h3>1-3. VS Code のインストール</h3>
+  <h3>1-2. VS Code のインストール</h3>
   <p><strong>VS Code</strong>（Visual Studio Code）は無料のコードエディタです。AIが書いたコードを「見る」ための道具として使います。</p>
 
   <p><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> からダウンロードしてインストールしてください。</p>
@@ -497,7 +484,7 @@
   </div>
 
   <!-- Git -->
-  <h3>1-4. Git のインストールと初期設定</h3>
+  <h3>1-3. Git のインストールと初期設定</h3>
   <p><strong class="term" tabindex="0" data-tip="コードの変更履歴を記録するツール。間違えても元に戻せる">Git</strong>（ギット）はコードのバージョン管理ツールです。「いつでも前の状態に戻せる」安全装置として機能します。</p>
 
   <p>Macの場合、Gitはすでに入っていることが多いです。確認してみましょう：</p>
@@ -527,7 +514,7 @@
   </div>
 
   <!-- gh CLI -->
-  <h3>1-5. gh CLI のインストール</h3>
+  <h3>1-4. gh CLI のインストール</h3>
   <p><strong>gh CLI</strong>（GitHub CLI）は、ターミナルからGitHubの操作ができるツールです。リポジトリの作成やPagesの設定をコマンドラインから行えます。</p>
 
   <p><strong>Mac</strong>（Homebrewが入っている場合）：</p>
@@ -563,10 +550,10 @@
   <h3>インストール完了の確認</h3>
   <p>すべてのツールが正しくインストールされたか、まとめて確認しましょう：</p>
 
-  <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>node --version && npm --version && git --version && gh --version && claude --version</div>
+  <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>claude --version && git --version && gh --version && code --version</div>
 
   <div class="output-example">
-    5つのバージョン情報がすべて表示されれば、インストールは完了です。エラーが出たツールがあれば、そのツールのインストール手順を見直してください。
+    4つのバージョン情報がすべて表示されれば、インストールは完了です。エラーが出たツールがあれば、そのツールのインストール手順を見直してください。
   </div>
 </section>
 
@@ -714,7 +701,7 @@
   <div class="callout tip">
     <div class="callout-title">💡 「完璧でなくてよい」</div>
     <p class="text-sm" style="margin-bottom:0;">
-      CLAUDE.mdは後からいくらでも更新できます。まずはこの最小限の内容で始めて、Claude Codeを使いながら「こういう指示も必要だったな」と気づいた点を追記していくのが、最も実践的な育て方です。
+      CLAUDE.mdは後からいくらでも更新できます。まずはこの最小限の内容で始めて、Claude Codeを使いながら「こういう指示も必要だったな」と気づいた点を追記していくのが、最も実践的な育て方です。すでにコードがあるプロジェクトでは、Claude Codeの <code class="font-mono">/init</code> コマンドで下書きを生成させることもできます。
     </p>
   </div>
 </section>
@@ -750,7 +737,7 @@
   <p>Claude Codeが起動し、CLAUDE.mdの内容を自動的に読み込みます。入力プロンプトが表示されたら準備完了です。</p>
 
   <h3>4-3. まず計画を立てる（Plan Mode）</h3>
-  <p>いきなりコードを書かせるのではなく、まず<strong>計画を確認</strong>します。<kbd>Shift</kbd>+<kbd>Tab</kbd> を2回押して Plan Mode に切り替えてから、以下のように入力してください。</p>
+  <p>いきなりコードを書かせるのではなく、まず<strong>計画を確認</strong>します。<kbd>Shift</kbd>+<kbd>Tab</kbd> を押すたびにモードが切り替わるので、画面下部のモード表示が Plan になるまで押してから（通常は2回）、以下のように入力してください。</p>
 
   <div class="ai-prompt">
     <div class="ai-label">📝 CLAUDE CODE に入力するプロンプト（計画フェーズ）</div>
@@ -778,7 +765,7 @@
   </div>
 
   <h3>4-4. ステップごとに実装する</h3>
-  <p>計画を確認したら、<kbd>Shift</kbd>+<kbd>Tab</kbd> を2回押してPlan Modeを解除し、実装を依頼します。</p>
+  <p>計画を確認したら、Plan Modeを解除して実装を依頼します。Claude Codeが計画の承認を求めてきた場合はそこで承認し、そうでない場合は <kbd>Shift</kbd>+<kbd>Tab</kbd> を押してモード表示を通常の状態に戻してください。</p>
 
   <div class="ai-prompt">
     <div class="ai-label">📝 CLAUDE CODE に入力するプロンプト（実装フェーズ）</div>
@@ -794,7 +781,7 @@
   <div class="callout info">
     <div class="callout-title">💡 許可のプロンプトについて</div>
     <p class="text-sm" style="margin-bottom:0;">
-      Claude Codeはファイルを作成・編集する前に許可を求めてきます。表示されたファイル名と変更内容を確認してから <code class="font-mono">y</code>（yes）で承認してください。よくわからない変更であれば <code class="font-mono">n</code>（no）で拒否できます。
+      Claude Codeは通常のモードでは、ファイルを作成・編集したりコマンドを実行したりする前に許可を求めてきます。表示されたファイル名と変更内容を確認してから、選択肢の中から承認（Yes）を選んでください。よくわからない変更であれば拒否（No）できます。<strong>「承認ボタンを押すこと」と「中身を確認したこと」は別</strong>です。何をする操作なのか分からないときは、承認せずに「この操作は何をするのか説明して」と聞いてください。
     </p>
   </div>
 
@@ -851,6 +838,13 @@
     </p>
   </div>
 
+  <div class="callout info">
+    <div class="callout-title">💡 やり直したくなったら — チェックポイント</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      Claudeの変更が意図と違ったときは、入力欄が空の状態で <kbd>Esc</kbd> を2回押すか <code class="font-mono">/rewind</code> を実行すると、以前の時点に巻き戻せます。ただし、コマンド実行によって変わったファイルは巻き戻せない場合があります。確実に戻れる地点を作るのは、この後のStep 5で行うGitのコミットです。
+    </p>
+  </div>
+
   <h3>4-7. 実装が完了したら</h3>
   <p>すべての機能が動作することを確認したら、Claude Codeのセッションをクリアします。</p>
 
@@ -890,7 +884,8 @@
       すべてのコードを完全に理解する必要はありませんが、以下の点は確認しておくと安心です：<br>
       ・意図しないファイルが変更されていないか<br>
       ・HTMLの構造が読み取れる程度に整理されているか<br>
-      ・明らかに不要なコード（テスト用のconsole.logなど）が残っていないか
+      ・明らかに不要なコード（テスト用のconsole.logなど）が残っていないか<br>
+      ・Claudeの「完成しました」という報告ではなく、ブラウザで自分が操作した結果で判断したか
     </p>
   </div>
 
@@ -956,7 +951,9 @@
   <h3>6-1. GitHub Pages を有効化する</h3>
   <p>gh CLIを使って設定します：</p>
 
-  <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>gh api repos/{owner}/{repo}/pages -X POST -f "build_type=workflow" -f "source[branch]=main" -f "source[path]=/" 2>/dev/null || echo "Pages may already be enabled or use the web UI below"</div>
+  <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>gh api repos/{owner}/{repo}/pages -X POST -f "build_type=legacy" -f "source[branch]=main" -f "source[path]=/"</div>
+
+  <p>このコマンドは「mainブランチのルートフォルダ（/）をそのまま公開する」設定を作ります。<code class="font-mono">build_type=legacy</code> は、ブランチの内容から公開する方式（ブラウザ設定の「Deploy from a branch」に相当）を表します。<code class="font-mono">{owner}/{repo}</code> は、プロジェクトフォルダ内で実行すると gh CLI が自動的に自分のリポジトリに置き換えます。すでに設定済みの場合はエラーになりますが、問題ありません。</p>
 
   <div class="callout info">
     <div class="callout-title">💡 ブラウザから設定する方法（より確実）</div>
@@ -1099,7 +1096,7 @@
       <div class="card-icon">📖</div>
       <div class="card-title orange-t">コンパニオンガイドを深読みする</div>
       <div class="card-desc">
-        <a href="https://hirokioshiro.github.io/ai_coding_guide/" style="color:var(--orange);">AI Coding Companion Guide</a> のコンテキスト管理、拡張機能、情報管理のセクションで、今回体験したことの「なぜそうするのか」を理解する
+        <a href="https://hirokioshiro.github.io/ai_coding_guide/" style="color:var(--orange);">AI Coding Companion Guide</a> のコンテキスト管理、拡張機能、権限とサンドボックス、情報管理のセクションで、今回体験したことの「なぜそうするのか」を理解する
       </div>
     </div>
   </div>
@@ -1143,20 +1140,25 @@
   <div class="footer-inner">
     <p><strong>公開情報</strong></p>
     <p>
-      バージョン: v0.1.0<br>
-      最終更新: 2026-02-18<br>
+      バージョン: v0.2.0<br>
+      最終更新: 2026-12-13<br>
       更新方針: 必要時に随時更新<br>
     </p>
     <p><strong>関連ガイド</strong></p>
     <p>
       AIとのコーディングの知識地図 — <a href="https://hirokioshiro.github.io/ai_coding_guide/">AI Coding Companion Guide</a><br>
-      コードを書く前に考えるべきこと — <a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Vibe Coding Preflight Guide</a><br>
-      「どう作るか」を考える — <a href="https://hirokioshiro.github.io/software_design_guide/" target="_blank" rel="noopener">Software Design Guide</a>
+      コードを書く前に考えるべきこと — <a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Agentic Coding Preflight Guide</a><br>
+      「どう作るか」を考える — <a href="https://hirokioshiro.github.io/software_design_guide/" target="_blank" rel="noopener">ソフトウェア設計のことば</a><br>
+      AIと安全にコードを書くために — <a href="https://hirokioshiro.github.io/vibe_coding_security_guide/" target="_blank" rel="noopener">Agentic Coding Security Guide</a>
     </p>
     <p><strong>参照元</strong></p>
     <p>
       Anthropic「Claude Code Documentation」—
       <a href="https://code.claude.com/docs" target="_blank" rel="noopener">code.claude.com</a><br>
+      Anthropic「Set up Claude Code」—
+      <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Setup</a><br>
+      GitHub「REST API endpoints for GitHub Pages」—
+      <a href="https://docs.github.com/en/rest/pages/pages" target="_blank" rel="noopener">docs.github.com</a><br>
       GitHub「GitHub Pages Documentation」—
       <a href="https://docs.github.com/pages" target="_blank" rel="noopener">docs.github.com</a>
     </p>

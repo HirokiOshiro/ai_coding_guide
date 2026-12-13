@@ -90,7 +90,7 @@ document.querySelectorAll('.kw-item').forEach((item) => {
   const copyKeywordPrompt = async () => {
     try {
       const term = item.childNodes[0].textContent.trim();
-      const prompt = `以下の用語について、Claude Codeを使ったAIコーディングの文脈で、プログラミング初学者向けに教えてください。\n\n用語：${term}\n\n1. 一言での定義\n2. なぜAIコーディングで重要か\n3. Claude Codeでの具体的な使用場面\n4. 関連概念`;
+      const prompt = `以下の用語について、Claude Codeを使ったエージェンティック・コーディング（AIエージェントに計画・実装・テストを任せ、人間が指示と検証を担う開発）の文脈で、プログラミング初学者向けに教えてください。\n\n用語：${term}\n\n1. 一言での定義\n2. なぜAIエージェントを使った開発で重要か\n3. Claude Codeでの具体的な使用場面\n4. 関連概念`;
       await writeClipboard(prompt);
 
       const originalMarkup = item.innerHTML;
