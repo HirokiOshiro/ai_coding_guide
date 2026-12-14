@@ -4,26 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Coding Companion — 生成AIと一緒にコードを書くための実践ガイド</title>
-<meta name="description" content="Claude Codeを中心に、生成AIを使ったコーディングの実践知識を非エンジニア向けに整理した参照ガイド。CLAUDE.md、コンテキスト管理、Skills、Agents、VS Code、GitHubの使い方まで。">
+<meta name="description" content="Claude Codeを中心に、AIエージェントと一緒に開発を進めるエージェンティック・コーディングの実践知識を非エンジニア向けに整理した参照ガイド。CLAUDE.md、コンテキスト管理、Skills、Subagents、権限設定、VS Code、GitHubの使い方まで。">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1a1a1a">
-<link rel="canonical" href="https://oshirohiroki.github.io/">
+<link rel="canonical" href="https://hirokioshiro.github.io/ai_coding_guide/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="AI Coding Companion — 生成AIと一緒にコードを書くための実践ガイド">
-<meta property="og:description" content="Claude Codeの実践知識を、AIコーディング初学者向けに整理した学習ガイド。">
+<meta property="og:description" content="Claude Codeの実践知識を、エージェンティック・コーディングの初学者向けに整理した学習ガイド。">
 <meta property="og:site_name" content="AI Coding Companion Guide">
-<meta property="og:url" content="https://oshirohiroki.github.io/">
-<meta property="og:image" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
-<meta property="og:image:secure_url" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
+<meta property="og:url" content="https://hirokioshiro.github.io/ai_coding_guide/">
+<meta property="og:image" content="https://hirokioshiro.github.io/ai_coding_guide/assets/images/ogp-default.svg">
+<meta property="og:image:secure_url" content="https://hirokioshiro.github.io/ai_coding_guide/assets/images/ogp-default.svg">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI Coding Companion Guide — 生成AIと一緒にコードを書くための実践ガイド">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Coding Companion — 生成AIと一緒にコードを書くための実践ガイド">
-<meta name="twitter:description" content="Claude Codeの実践知識を、AIコーディング初学者向けに整理した学習ガイド。">
-<meta name="twitter:image" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
+<meta name="twitter:description" content="Claude Codeの実践知識を、エージェンティック・コーディングの初学者向けに整理した学習ガイド。">
+<meta name="twitter:image" content="https://hirokioshiro.github.io/ai_coding_guide/assets/images/ogp-default.svg">
 <meta name="twitter:image:alt" content="AI Coding Companion Guide — 生成AIと一緒にコードを書くための実践ガイド">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
       考えるべきことを整理したら、次はそれをAIにどう伝え、どう協働するか。<br>
       Claude Codeを中心に、生成AIとのコーディングを実践するための知識地図。
     </p>
-    <div class="hero-companion">COMPANION TO: Vibe Coding Preflight Guide</div>
+    <div class="hero-companion">COMPANION TO: <a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" style="color:var(--accent-light);text-decoration:underline;text-underline-offset:2px;">Agentic Coding Preflight Guide</a></div>
     <div class="hero-companion" style="margin-top:8px;">
       HANDS-ON: <a href="tutorial.html" style="color:var(--accent-light);text-decoration:underline;text-underline-offset:2px;">日報ツールを作るチュートリアル →</a>
     </div>
@@ -82,9 +82,17 @@
     <p>伝え方の技術こそが、AIコーディングにおける人間側の核心的な能力になる。</p>
   </div>
 
-  <p>前編「<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Vibe Coding Preflight Guide</a>」では、コードを書く前に考えるべきこと — 要件定義、設計、品質、安全性の基礎 — を整理しました。本ガイドは、それらを<strong>AIにどう伝え、どう協働するか</strong>という実践面に踏み込みます。</p>
+  <p>前編「<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Agentic Coding Preflight Guide</a>」では、コードを書く前に考えるべきこと — 要件定義、設計、品質、安全性の基礎 — を整理しました。本ガイドは、それらを<strong>AIにどう伝え、どう協働するか</strong>という実践面に踏み込みます。</p>
 
-  <p>中心に据えるのは、Anthropicが開発する<strong>Claude Code</strong>です。Claude Codeはターミナル上で動作するエージェント型のコーディングツールで、ファイルの読み書き、コマンド実行、Git操作、テスト実行など、開発者がコマンドラインで行う作業のほぼすべてを自然言語の指示で実行できます。</p>
+  <p>中心に据えるのは、Anthropicが開発する<strong>Claude Code</strong>です。Claude Codeはエージェント型のコーディングツールで、ファイルの読み書き、コマンド実行、Git操作、テスト実行など、開発者がコマンドラインで行う作業のほぼすべてを自然言語の指示で実行できます。指示を受けたエージェントは、コードを読み、計画を立て、変更し、テストを走らせ、失敗すれば自分で直す — という作業を一続きで進めます。</p>
+
+  <div class="callout info">
+    <div class="callout-title">💡 「バイブコーディング」と「エージェンティック・コーディング」</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      前編は当初「Vibe Coding Preflight Guide」という名前で公開され、現在は「Agentic Coding Preflight Guide」に改称されています。<strong>バイブコーディング（Vibe Coding）</strong>は、AIの出力をほとんど読まずに受け入れ、雰囲気（vibe）で作り進める<em>態度</em>を指す言葉です。一方<strong>エージェンティック・コーディング（Agentic Coding）</strong>は、AIエージェントが計画・実装・テスト・修正を自律的に進め、人間が指示と検証を担う<em>開発の形</em>を指します。<br>
+      Claude Codeは後者のための道具です。本ガイドでは「AIコーディング」をAIを使った開発全般を指す言葉として使いますが、扱う内容は一貫して「エージェントにどう伝え、どう任せ、どう確かめるか」です。
+    </p>
+  </div>
 
   <div class="concept-flow">
     <div class="concept-box">
@@ -100,9 +108,9 @@
     </div>
     <div class="concept-arrow">→</div>
     <div class="concept-box">
-      <div class="label">BUILD</div>
+      <div class="label">BUILD &amp; VERIFY</div>
       <div class="name">実装・検証</div>
-      <div class="desc">コード生成と動作確認</div>
+      <div class="desc">エージェントが実装し、人間が確かめる</div>
     </div>
   </div>
 
@@ -132,28 +140,35 @@
   <p>AIコーディングを始めるにあたり、最低限セットアップすべき環境があります。それぞれが独立したツールですが、組み合わせることで強力な開発環境になります。</p>
 
   <h3>Claude Code — AIエージェントの中核</h3>
-  <p>Claude Codeはターミナル（コマンドライン）上で動作し、プロジェクト全体の文脈を理解した上でコードの読み書き、テスト実行、Git操作などを行います。</p>
+  <p>Claude Codeはプロジェクト全体の文脈を理解した上でコードの読み書き、テスト実行、Git操作などを行います。基本はターミナル（コマンドライン）で動かしますが、次のような形でも使えます。</p>
 
-  <div class="card-grid">
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));">
     <div class="card blue">
       <div class="card-icon">💻</div>
       <div class="card-title blue-t">ターミナル版</div>
       <div class="card-desc">
-        基本形。<code class="font-mono" style="font-size:12px;background:#eef;padding:1px 4px;border-radius:3px;">npm install -g @anthropic-ai/claude-code</code> でインストール。Node.js 18以上が必要
+        基本形。公式推奨はネイティブインストーラ（Mac/Linux: <code class="font-mono" style="font-size:12px;background:#eef;padding:1px 4px;border-radius:3px;">curl -fsSL https://claude.ai/install.sh | bash</code>）。Node.jsは不要。npmでのインストールも引き続き可能（Node.js 18以上）
       </div>
     </div>
     <div class="card purple">
       <div class="card-icon">🔌</div>
       <div class="card-title purple-t">VS Code拡張版</div>
       <div class="card-desc">
-        VS Codeのサイドパネルで動作。ターミナル版と同じCLAUDE.md、設定、MCPサーバーを共有。VS Code拡張マーケットプレイスからインストール
+        VS Codeのチャットパネルで動作。権限ルールやHooksなどの設定、会話履歴をターミナル版と共有する。JetBrains系IDE向けのプラグインもある
+      </div>
+    </div>
+    <div class="card orange">
+      <div class="card-icon">🖥️</div>
+      <div class="card-title orange-t">デスクトップアプリ版</div>
+      <div class="card-desc">
+        IDEやターミナルを使わずにClaude Codeを動かす単体アプリ（macOS / Windows ほか）。ターミナル操作に慣れていない場合の入口になる
       </div>
     </div>
     <div class="card green">
       <div class="card-icon">🌐</div>
       <div class="card-title green-t">Web版</div>
       <div class="card-desc">
-        claude.ai上でClaude Codeを実行。GitHubリポジトリを接続して、ブラウザからコーディングタスクを委任できる
+        claude.ai/code でClaude Codeを実行。GitHubリポジトリを接続し、クラウド上の隔離された環境にコーディングタスクを委任できる
       </div>
     </div>
   </div>
@@ -180,7 +195,7 @@
       </tr>
       <tr>
         <td><span class="tag tag-env">Claude Code拡張</span></td>
-        <td>サイドパネルにClaude Codeを統合。コード選択 → 右クリック → AIに質問、のような操作が可能</td>
+        <td>開いているファイルや選択したテキストをClaudeに文脈として渡せる。編集の提案は差分としてエディタに表示され、変更ごとに承認・却下できる</td>
       </tr>
     </tbody>
   </table>
@@ -203,7 +218,7 @@
         1. <code class="font-mono" style="font-size:11px;">git checkout -b feature/xxx</code> で新しいブランチを作成<br>
         2. AIにコーディングを依頼<br>
         3. 変更を確認し、問題なければ <code class="font-mono" style="font-size:11px;">git add</code> → <code class="font-mono" style="font-size:11px;">git commit</code><br>
-        4. 問題があれば <code class="font-mono" style="font-size:11px;">git checkout .</code> で変更を破棄
+        4. 問題があれば <code class="font-mono" style="font-size:11px;">git restore .</code>（古い書き方では <code class="font-mono" style="font-size:11px;">git checkout .</code>）で変更を破棄
       </div>
     </div>
   </div>
@@ -222,11 +237,12 @@
 現在の環境は [Windows/Mac/Linux] です。
 
 以下のセットアップ手順を、各ステップで「何をしているか」の説明付きで教えてください：
-1. Node.js のインストール（Claude Codeに必要）
-2. Claude Code のインストールと初期設定
-3. VS Code のインストールと推奨拡張機能
-4. Git のインストールと初期設定（ユーザー名・メールの設定まで）
-5. GitHub アカウントの作成と、gh CLI のインストール
+1. Claude Code のインストール（公式ドキュメントが推奨する方法で）と初期設定
+2. VS Code のインストールと、Claude Code 拡張機能の導入
+3. Git のインストールと初期設定（ユーザー名・メールの設定まで）
+4. GitHub アカウントの作成と、gh CLI のインストール
+
+インストール方法は変わることがあるため、手順は https://code.claude.com/docs の最新情報を前提にしてください。
 
 各ステップで「うまくいかなかった場合」のトラブルシューティングも添えてください。
 専門用語は初出時に説明をお願いします。</code>
@@ -246,7 +262,7 @@
   </div>
 
   <h3>CLAUDE.mdの読み込み階層</h3>
-  <p>Claude Codeは複数のCLAUDE.mdを階層的に読み込みます。すべてのレベルの内容が加算的に適用されます。</p>
+  <p>Claude Codeは複数のCLAUDE.mdを階層的に読み込みます。すべてのレベルの内容が加算的に適用されます（下図は主要な3階層。このほか、組織の管理者が配布するポリシー用のCLAUDE.mdや、Gitにコミットしない個人用の <code class="font-mono">CLAUDE.local.md</code>、テーマ別にルールを分割できる <code class="font-mono">.claude/rules/</code> もあります）。</p>
 
   <div class="hierarchy">
     <div class="h-row">
@@ -263,7 +279,7 @@
     <div class="h-row">
       <div class="h-level">PROJECT</div>
       <div class="h-box" style="background:var(--blue-bg);border-color:#bfdbfe;">
-        <div class="h-title" style="color:var(--blue);">プロジェクトルート/CLAUDE.md</div>
+        <div class="h-title" style="color:var(--blue);">プロジェクトルート/CLAUDE.md（または .claude/CLAUDE.md）</div>
         <div class="h-desc">プロジェクトレベル。技術スタック、アーキテクチャ、コーディング規約</div>
       </div>
     </div>
@@ -275,7 +291,7 @@
       <div class="h-level">LOCAL</div>
       <div class="h-box" style="background:var(--green-bg);border-color:#bbf7d0;">
         <div class="h-title" style="color:var(--green);">サブディレクトリ/CLAUDE.md</div>
-        <div class="h-desc">ディレクトリレベル。特定モジュールの固有ルールや注意点</div>
+        <div class="h-desc">ディレクトリレベル。特定モジュールの固有ルールや注意点。起動時ではなく、Claudeがそのディレクトリのファイルを扱ったときに読み込まれる</div>
       </div>
     </div>
   </div>
@@ -325,8 +341,8 @@
       </tr>
       <tr>
         <td><span class="tag tag-warn">大量の指示を詰め込む</span></td>
-        <td>150個以下の明確な指示に絞る</td>
-        <td>指示が多いほどAIの指示遵守率が一様に低下することが研究で示されている</td>
+        <td>1ファイル200行未満を目安に、明確な指示に絞る</td>
+        <td>公式ドキュメントは、長いファイルほどコンテキストを消費し、指示の遵守率が下がると説明している</td>
       </tr>
       <tr>
         <td><span class="tag tag-warn">「〜するな」だけの禁止</span></td>
@@ -340,6 +356,14 @@
     <div class="callout-title">💡 「Claudeが間違えたことを書く」が最良の更新戦略</div>
     <p class="text-sm" style="margin-bottom:0;">
       CLAUDE.mdを最初から完璧に書く必要はありません。実際にClaude Codeを使い、AIが間違えたパターンや、繰り返し修正を求めた点を記録していくのが、もっとも実用的なCLAUDE.mdの育て方です。CLAUDE.mdは一度書いて終わりではなく、育てていく文書です。
+    </p>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">💡 AGENTS.md との関係</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      前編で紹介している <code class="font-mono">AGENTS.md</code> は、複数のAIコーディングツールが共通して読むエージェント向けの説明書です。Claude Codeの新しいバージョンは、CLAUDE.mdがないプロジェクトでは AGENTS.md をプロジェクトの指示として読み込みます。<strong>両方を置く場合は、CLAUDE.mdの冒頭に <code class="font-mono">@AGENTS.md</code> と書いて読み込ませ</strong>、その下にClaude Code固有の指示だけを追記するのが公式ドキュメントの勧める形です（<code class="font-mono">@パス</code> で別ファイルを取り込む記法）。
+      また、<code class="font-mono">/init</code> コマンドを使うと、既存のプロジェクトを調べてCLAUDE.mdの下書きを生成させることもできます。
     </p>
   </div>
 
@@ -395,7 +419,7 @@ CLAUDE.mdに含めるべき内容：
 5. コーディング規約（最小限の原則のみ）
 6. 「やってはいけないこと」と「代わりにすべきこと」のペア
 
-150個以上の指示を詰め込まないでください。
+全体で200行未満に収め、指示を詰め込みすぎないでください。
 まず質問があれば聞いてください。</code>
   </div>
 </section>
@@ -466,15 +490,20 @@ CLAUDE.mdに含めるべき内容：
         <td>メインの会話コンテキストを汚さない。結果だけが要約で返る</td>
       </tr>
       <tr>
+        <td><span class="tag tag-ctx">使用量の確認</span></td>
+        <td><code class="font-mono">/context</code> で現在のコンテキスト使用量を確認。長い会話は <code class="font-mono">/compact</code> で要約して圧縮できる（残してほしい内容を指示できる）</td>
+        <td>「なんとなく調子が悪い」を、何が場所を取っているかという具体的な問題に変えられる</td>
+      </tr>
+      <tr>
         <td><span class="tag tag-ctx">MCP接続の精選</span></td>
         <td>本当に必要なMCPサーバーのみ接続。使わないものは外す</td>
-        <td>MCPが20kトークン以上を消費すると、実作業用の余地が大幅に減る</td>
+        <td>現在のClaude Codeは、MCPツールの詳しい定義を必要になるまで読み込まない仕組み（ツール検索）が既定で有効。それでも接続先が増えるほど、管理すべき対象と外部から入り込む情報は増える</td>
       </tr>
     </tbody>
   </table>
 
   <h3>Plan Mode — 実装前に考える時間を作る</h3>
-  <p>Claude Codeでは <kbd>Shift+Tab</kbd> を2回押すことで「Plan Mode」に切り替えられます。この状態ではAIはファイルを変更できず、調査・分析・計画だけを行います。</p>
+  <p>Claude Codeでは <kbd>Shift+Tab</kbd> を押すたびに動作モード（パーミッションモード）が切り替わり、通常の状態から2回押すと「Plan Mode」になります。この状態ではAIはファイルを変更できず、調査・分析・計画だけを行います。起動時に <code class="font-mono">claude --permission-mode plan</code> と指定することもできます。</p>
 
   <div class="callout tip">
     <div class="callout-title">💡 Plan → Implement の2段階が、品質を劇的に変える</div>
@@ -482,7 +511,17 @@ CLAUDE.mdに含めるべき内容：
       <strong>Step 1:</strong> Plan Modeで「この機能を実装するための計画を立てて。コードは書かないで」と依頼 →
       <strong>Step 2:</strong> 計画を確認・修正 →
       <strong>Step 3:</strong> Plan Modeを解除して「この計画に従って実装して」と依頼。
-      AIに考える時間を与え、人間が判断する余地を確保するこのパターンが、最も安定した結果を生みます。
+      AIに考える時間を与え、人間が判断する余地を確保するこのパターンは、エージェントに大きな作業を任せるときの基本形です。
+    </p>
+  </div>
+
+  <h3>チェックポイント — 「戻れる」範囲を知っておく</h3>
+  <p>Claude Codeは、Claudeがファイル編集ツールで行った変更を自動で記録しています（チェックポイント）。入力欄が空の状態で <kbd>Esc</kbd> を2回押すか <code class="font-mono">/rewind</code> を実行すると、以前の時点のコードや会話に巻き戻せます。</p>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ チェックポイントはGitの代わりにならない</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      Bashコマンド（ファイル削除、スクリプト実行など）だけで変更されたファイルは記録されないなど、チェックポイントには限界があります。公式ドキュメントも、セッション内の素早いやり直しのための機能であり、恒久的な履歴にはGitなどのバージョン管理を使い続けるよう説明しています。<strong>「巻き戻し」はセッション内の手軽な保険、「Git」が本当の安全網</strong>と位置づけてください。
     </p>
   </div>
 
@@ -505,7 +544,7 @@ CLAUDE.mdに含めるべき内容：
 <section class="section" id="extensions">
   <div class="section-num">EXTENSION LAYER</div>
   <h2>Claude Codeの拡張機能を理解する</h2>
-  <p class="section-subtitle">Skills, Subagents, Hooks, Slash Commands, Plugins — それぞれの役割と使い分け</p>
+  <p class="section-subtitle">Skills, Subagents, Hooks, Plugins, MCP — それぞれの役割と使い分け</p>
 
   <p>Claude Codeは「コアのエージェントループ」の上に、カスタマイズ用の拡張レイヤーを持っています。これらを理解することで、AIとの協働をプロジェクトに合わせて最適化できます。</p>
 
@@ -524,21 +563,15 @@ CLAUDE.mdに含めるべき内容：
       </tr>
       <tr>
         <td><span class="tag tag-ext">Skills</span></td>
-        <td>必要に応じて読み込まれるナレッジとワークフロー</td>
-        <td>特定の作業手順やドメイン知識をAIに与えたいとき</td>
-        <td>専門書の「参照マニュアル」</td>
+        <td>必要に応じて読み込まれるナレッジとワークフロー。<code class="font-mono">/スキル名</code> で自分から呼び出すこともできる</td>
+        <td>特定の作業手順やドメイン知識をAIに与えたいとき、定型作業をショートカット化したいとき</td>
+        <td>専門書の「参照マニュアル」兼「手順書」</td>
       </tr>
       <tr>
         <td><span class="tag tag-tool">Subagents</span></td>
         <td>独立したコンテキストでタスクを実行する専門AIアシスタント</td>
         <td>コードレビュー、調査、テストなど専門作業を委任したいとき</td>
         <td>チームの「専門担当者」</td>
-      </tr>
-      <tr>
-        <td><span class="tag tag-cmd">Slash Commands</span></td>
-        <td>ユーザーが <code class="font-mono">/コマンド名</code> で起動する定型ワークフロー</td>
-        <td>繰り返し実行する作業をショートカット化したいとき</td>
-        <td>ブックマークした「手順書」</td>
       </tr>
       <tr>
         <td><span class="tag tag-warn">Hooks</span></td>
@@ -561,6 +594,13 @@ CLAUDE.mdに含めるべき内容：
     </tbody>
   </table>
 
+  <div class="callout info">
+    <div class="callout-title">💡 カスタムスラッシュコマンドはSkillsに統合された</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      以前は <code class="font-mono">.claude/commands/</code> に置くMarkdownファイルが「カスタムスラッシュコマンド」として独立していましたが、現在はSkillsに統合されています。既存のファイルは引き続き動きますが、公式ドキュメントは新しく作るならSkillsを勧めています。なお <code class="font-mono">/clear</code> や <code class="font-mono">/rewind</code> のような組み込みコマンドは、これとは別にClaude Code本体に備わっています。
+    </p>
+  </div>
+
   <h3>Skills — AIに「やり方」を教える</h3>
   <p>Skillsは、Claude Codeに特定のタスクの実行方法を教えるための仕組みです。会話の内容に応じて自動的に読み込まれる「プログレッシブ・ディスクロージャー」（段階的開示）の設計により、必要なときだけコンテキストを消費します。</p>
 
@@ -569,7 +609,7 @@ CLAUDE.mdに含めるべき内容：
       <div class="card-icon">📖</div>
       <div class="card-title blue-t">構造</div>
       <div class="card-desc">
-        Skillはフォルダで構成。SKILL.mdが核となる指示書で、必要に応じてスクリプトやテンプレートファイルを含む。YAMLフロントマターにname（名前）とdescription（説明）を記述
+        Skillはフォルダで構成。SKILL.mdが核となる指示書で、必要に応じてスクリプトやテンプレートファイルを含む。YAMLフロントマターにdescription（説明）などを記述（nameを省略するとフォルダ名が使われる）
       </div>
     </div>
     <div class="card green">
@@ -610,7 +650,7 @@ CLAUDE.mdに含めるべき内容：
   </div>
 
   <h3>Hooks — 自動化されたガードレール</h3>
-  <p>Hooksは、Claude Codeのライフサイクルの特定のタイミングで自動実行されるスクリプトです。「AIの判断に委ねる」のではなく、「確定的に毎回実行される」ことがポイントです。</p>
+  <p>Hooksは、Claude Codeのライフサイクルの特定のタイミングで自動実行されるスクリプトです。「AIの判断に委ねる」のではなく、「確定的に毎回実行される」ことがポイントです。発火のタイミング（イベント）は数十種類ありますが、まずは代表的な4つを押さえておけば十分です。</p>
 
   <div class="card-grid">
     <div class="card orange">
@@ -638,14 +678,14 @@ CLAUDE.mdに含めるべき内容：
   <div class="callout warn">
     <div class="callout-title">⚠ 拡張機能の使いすぎに注意</div>
     <p class="text-sm" style="margin-bottom:0;">
-      すべての拡張機能はコンテキストを消費します。Skills、Subagents、MCPサーバーを大量に追加すると、実際の作業に使えるコンテキストが減ります。「シンプルさが複雑さに勝つ」は、Claude Codeベストプラクティスの鉄則です。まずは CLAUDE.md と /clear の活用から始め、必要性を感じたときに拡張機能を追加するのが賢明です。
+      すべての拡張機能はコンテキストを消費します。Skills、Subagents、MCPサーバーを大量に追加すると、実際の作業に使えるコンテキストが減ります。「シンプルさが複雑さに勝つ」と考えておくのが安全です。まずは CLAUDE.md と /clear の活用から始め、必要性を感じたときに拡張機能を追加するのが賢明です。
     </p>
   </div>
 
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">自分のプロジェクトに最適な拡張構成を考えたいとき</div>
-    <code onclick="copyPrompt(this)">Claude Codeの拡張機能（Skills, Subagents, Hooks, Slash Commands, MCP, Plugins）について、以下のプロジェクトに最適な構成を提案してください。
+    <code onclick="copyPrompt(this)">Claude Codeの拡張機能（Skills, Subagents, Hooks, MCP, Plugins）について、以下のプロジェクトに最適な構成を提案してください。
 
 プロジェクト：[あなたのプロジェクトの説明]
 チーム規模：[1人/小チーム/中規模チーム]
@@ -698,7 +738,7 @@ CLAUDE.mdに含めるべき内容：
       <div class="h-level">STEP 3</div>
       <div class="h-box" style="background:var(--purple-bg);border-color:#e9d5ff;">
         <div class="h-title" style="color:var(--purple);">🔍 レビュー（Review）</div>
-        <div class="h-desc">VS Codeで差分を確認。AIに自身のコードをレビューさせる。テストを実行</div>
+        <div class="h-desc">テストを実行し、VS Codeで差分を確認。別のセッションやサブエージェントにレビューさせる</div>
       </div>
     </div>
     <div class="h-row">
@@ -713,6 +753,10 @@ CLAUDE.mdに含めるべき内容：
       </div>
     </div>
   </div>
+
+  <h3>「完了しました」を確かめる — 検証をエージェントに組み込む</h3>
+  <p>エージェントは作業の最後に「実装しました」「テストが通りました」と報告しますが、それはエージェント自身の理解の範囲での「完了」です。公式のベストプラクティスも、<strong>合否がはっきり出る確認手段（テスト、型チェック、期待する出力など）をClaudeに渡すこと</strong>を勧めています。確認手段があれば、エージェントは自分で「試す → 失敗を見る → 直す」のループを回せます。</p>
+  <p>何を確認手段にすべきか（受入基準、テストを通すためにテスト側を書き換えていないか、など）の考え方は、前編「<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/#phase3" target="_blank" rel="noopener">Agentic Coding Preflight Guide</a>」の品質の章で扱っています。</p>
 
   <h3>「AIに自分のコードをレビューさせる」パターン</h3>
   <p>意外に効果的な手法として、AIが書いたコードを別のセッション（またはサブエージェント）でレビューさせるパターンがあります。「書いた本人」とは異なるコンテキストで見直すことで、一貫性の欠陥やセキュリティの見落としが発見されやすくなります。</p>
@@ -732,7 +776,7 @@ CLAUDE.mdに含めるべき内容：
       <div class="card-icon">🌐</div>
       <div class="card-title orange-t">Web版との連携</div>
       <div class="card-desc">
-        長時間かかるタスクはWeb版に送って（<code class="font-mono" style="font-size:11px;">&</code>プレフィックス）クラウドで実行。ローカルでは別の作業を継続できる
+        長時間かかるタスクは <code class="font-mono" style="font-size:11px;">claude --cloud "依頼内容"</code> でクラウド上のセッションとして実行。ローカルでは別の作業を継続でき、結果は <code class="font-mono" style="font-size:11px;">claude --teleport</code> で手元のターミナルに取り込める
       </div>
     </div>
   </div>
@@ -767,6 +811,40 @@ CLAUDE.mdに含めるべき内容：
       </tr>
     </tbody>
   </table>
+
+  <h3>任せる範囲を決める — 権限・サンドボックス・外部の情報</h3>
+  <p>エージェントはファイルの削除やコマンドの実行もできます。<strong>「AIに渡した権限」が、そのまま事故が起きたときの被害範囲</strong>になります。Claude Codeでは、次のような仕組みで任せる範囲を調整できます。</p>
+
+  <table class="ref-table">
+    <thead>
+      <tr><th>仕組み</th><th>何ができるか</th><th>注意点</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-warn">パーミッションモード</span></td>
+        <td>操作ごとに確認する通常モード、ファイル編集を自動で受け入れるモード、計画だけを行うPlan Modeなどを切り替える</td>
+        <td>確認を省くモードほど速いが、誤った操作も止まらない。慣れないうちは通常モードかPlan Modeで</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-warn">許可・拒否ルール</span></td>
+        <td><code class="font-mono">/permissions</code> や設定ファイル（<code class="font-mono">settings.json</code>）で、許可する操作・確認を求める操作・禁止する操作を決める。例：<code class="font-mono">Read(./.env)</code> を拒否して秘密情報のファイルを読ませない</td>
+        <td>公式ドキュメントによれば、Bashコマンド経由では拒否したファイルが読まれる場合がある。ルールだけで完全に防げるわけではない</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-warn">サンドボックス</span></td>
+        <td><code class="font-mono">/sandbox</code> で、Claudeが実行するBashコマンドの書き込み先やネットワーク接続をOSレベルで制限する（macOS / Linux / WSL2）</td>
+        <td>既定では無効。公式ドキュメントは「セキュリティ境界ではない」と明記しており、他の対策と組み合わせて使う</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ 外部から読み込んだ文章に「指示」が紛れ込む — プロンプトインジェクション</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      エージェントがWebページ、Issue、外部のドキュメント、MCPサーバーの応答などを読むと、そこに埋め込まれた悪意ある指示に従ってしまうことがあります。Claude Codeの公式ドキュメントも、外部の内容を取得するMCPサーバーはこのリスクを持ち込みうるため、信頼できる提供元のものだけを接続するよう述べています。信頼できない情報を扱う作業では権限を絞り、予期しない操作の確認を求められたら承認しないことが基本です。
+      エージェント固有のリスクの全体像は前編の<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/#phase4" target="_blank" rel="noopener">安全性の章</a>を、具体的な設定例は「<a href="https://hirokioshiro.github.io/vibe_coding_security_guide/" target="_blank" rel="noopener">Agentic Coding Security Guide</a>」を参照してください。
+    </p>
+  </div>
 
   <div class="callout info">
     <div class="callout-title">💡 AIを「優秀だが方向音痴のジュニア開発者」と捉える</div>
@@ -857,20 +935,20 @@ CLAUDE.mdに含めるべき内容：
     <tbody>
       <tr>
         <td><span class="tag tag-warn">Free / Pro / Max</span><br><span class="text-sm text-light">個人向けプラン</span></td>
-        <td>ユーザーの選択による。<strong>デフォルトでオン</strong>にされている場合がある（2025年9月〜）。オフにすることも可能</td>
+        <td><strong>ユーザーの選択による</strong>（2025年9月の規約改定以降、学習利用を許可するかどうかの選択が必要。料金ページでは「オプトアウト」方式と表記）。Claude Codeを個人プランで使う場合も対象</td>
         <td>学習許可時: 最大5年。不許可時: 30日</td>
         <td style="color:var(--red);font-weight:500;">機密情報の入力は不可。学習利用オフの確認が必須</td>
       </tr>
       <tr>
         <td><span class="tag tag-ext">Team / Enterprise</span><br><span class="text-sm text-light">法人向けプラン</span></td>
         <td><strong>デフォルトで学習に利用されない。</strong>明示的にオプトインしない限り不使用</td>
-        <td>カスタム設定可能（Enterprise）。デフォルト30日</td>
+        <td>標準30日。Enterpriseでは条件を満たせばZDR（保存しない契約）も個別に設定可能</td>
         <td style="color:var(--green);font-weight:500;">業務利用の基本的な安全要件を満たす</td>
       </tr>
       <tr>
         <td><span class="tag tag-ctx">API利用</span><br><span class="text-sm text-light">開発者向け</span></td>
         <td><strong>学習に利用されない</strong></td>
-        <td>7日間（2025年9月〜）。ZDR契約で即時削除も可能</td>
+        <td>商用規約が適用され、Claude Codeの公式ドキュメント上の標準は30日。最新の保持期間はAnthropic Privacy Centerで確認する</td>
         <td style="color:var(--green);font-weight:500;">技術的に最も制御しやすい</td>
       </tr>
       <tr>
@@ -885,7 +963,7 @@ CLAUDE.mdに含めるべき内容：
   <div class="callout warn">
     <div class="callout-title">⚠ 最重要ポイント：個人プランでの業務利用は原則NG</div>
     <p class="text-sm" style="margin-bottom:0;">
-      Free / Pro / Maxプランは個人向けであり、入力データがモデル学習に使われる可能性があります。2025年9月以降、消費者プランではデフォルトで学習利用が有効化されています。<strong>業務上の機密情報や個人情報を個人プランのAIに入力することは、組織としての情報漏洩に該当しうる</strong>行為です。プライバシー設定で学習利用をオフにしていても、サーバーへの送信・保存は発生します。
+      Free / Pro / Maxプランは個人向けであり、学習利用を許可する設定にしていれば、入力データ（Claude Codeでのやり取りを含む）がモデル学習に使われます。2025年9月の規約改定以降、個人プランでは学習利用の可否を利用者が選ぶ方式になっており、自分の設定がどちらになっているかを確認しないまま業務に使うことは避けるべきです。<strong>業務上の機密情報や個人情報を個人プランのAIに入力することは、組織としての情報漏洩に該当しうる</strong>行為です。プライバシー設定で学習利用をオフにしていても、サーバーへの送信・保存は発生します。
     </p>
   </div>
 
@@ -898,7 +976,7 @@ CLAUDE.mdに含めるべき内容：
       <div class="card-icon">📤</div>
       <div class="card-title red-t">送信されるもの</div>
       <div class="card-desc">
-        Claude Codeが<strong>読み取った</strong>ファイルの内容（全文）、プロンプト（指示文）、Claudeの応答、会話コンテキスト。通信はTLSで暗号化される
+        Claude Codeが<strong>読み取った</strong>ファイルの内容（会話の一部として）、プロンプト（指示文）、Claudeの応答、会話コンテキスト。通信はTLSで暗号化される
       </div>
     </div>
     <div class="card green">
@@ -914,6 +992,7 @@ CLAUDE.mdに含めるべき内容：
     <div class="callout-title">💡 「選択的読み取り」が一定の安全弁になる</div>
     <p class="text-sm" style="margin-bottom:0;">
       Claude Codeはプロジェクト全体を自動スキャンして送信するわけではありません。Claude Codeが明示的に読み取ったファイルだけが送信されます。ただし、AIに「このファイルを読んで」と指示したり、AIが自律的に関連ファイルを読む場合は送信対象になるため、<strong>機密ファイルがプロジェクト内に混在していないか</strong>の確認は必要です。
+      また、Claude Codeは会話の記録を手元のPC（<code class="font-mono">~/.claude/projects/</code>）にも平文で一定期間（既定30日）保存します。共有PCや持ち出し用のPCで使う場合は、この点も考慮してください。
     </p>
   </div>
 
@@ -934,7 +1013,7 @@ CLAUDE.mdに含めるべき内容：
     </li>
     <li>
       <span class="q">プライバシー設定を確認する</span>
-      <span class="hint">個人プランの場合、claude.ai の Settings → Data Privacy Controls で学習利用をオフに設定。ただし、これだけでは業務利用の安全性は十分でない</span>
+      <span class="hint">個人プランの場合、claude.ai のプライバシー設定（claude.ai/settings/data-privacy-controls）で学習利用の可否を確認・変更する。ただし、これだけでは業務利用の安全性は十分でない</span>
     </li>
     <li>
       <span class="q">機密ファイルをプロジェクトディレクトリから分離する</span>
@@ -942,7 +1021,7 @@ CLAUDE.mdに含めるべき内容：
     </li>
     <li>
       <span class="q">.gitignore と同様の「AI除外」の発想を持つ</span>
-      <span class="hint">Gitにコミットしないファイル = AIにも渡さないファイル、と考えるとわかりやすい。Hooksの deny ルールで特定ファイルへのアクセスをブロックすることも可能</span>
+      <span class="hint">Gitにコミットしないファイル = AIにも渡さないファイル、と考えるとわかりやすい。設定ファイル（settings.json）の権限ルールで <code class="font-mono">Read(./.env)</code> のように特定ファイルの読み取りを拒否できる。ただしBashコマンド経由の読み取りまでは防げない場合があるため、ファイルの分離と組み合わせる</span>
     </li>
   </ul>
 
@@ -988,7 +1067,7 @@ CLAUDE.mdに含めるべき内容：
     <tbody>
       <tr>
         <td><span class="tag tag-ext">Zero Data Retention (ZDR)</span></td>
-        <td>入出力をAnthropicのサーバーに保存しない契約。リアルタイムの安全性チェック後に即削除</td>
+        <td>入出力をAnthropicのサーバーに保存しない契約。Claude Codeでは、Claude for Enterpriseの対象組織に個別に有効化される（標準のEnterpriseプランには含まれない）</td>
         <td>医療、金融、政府機関など、データ保持自体が許容されない環境</td>
       </tr>
       <tr>
@@ -1056,16 +1135,16 @@ CLAUDE.mdに含めるべき内容：
         <td>生成AIサービスの利用に関する注意喚起（2023年6月）。個人情報をプロンプトに入力する際のリスクを明確に指摘</td>
       </tr>
       <tr>
-        <td><span class="tag tag-ctx">AI事業者ガイドライン v1.1</span></td>
-        <td>総務省・経済産業省（2025年3月）。AI開発者・提供者・利用者の3者それぞれの指針を整理</td>
+        <td><span class="tag tag-ctx">AI事業者ガイドライン 第1.2版</span></td>
+        <td>総務省・経済産業省（2026年3月）。AI開発者・提供者・利用者の3者それぞれの指針を整理</td>
       </tr>
       <tr>
         <td><span class="tag tag-ctx">デジタル庁 DS-920</span></td>
-        <td>行政における生成AI利活用ガイドライン（2025年5月）。要機密情報の取り扱いルールのひな形を提供</td>
+        <td>行政における生成AIの調達・利活用ガイドライン（2025年5月策定、2026年6月改定）。要機密情報の取り扱いルールのひな形を提供</td>
       </tr>
       <tr>
         <td><span class="tag tag-ctx">AI推進法</span></td>
-        <td>AI関連技術の研究開発・活用推進法（2025年9月全面施行）。罰則はないが、リスクベースのガバナンスを要請</td>
+        <td>人工知能関連技術の研究開発及び活用の推進に関する法律（2025年5月成立、同年9月全面施行）。基本計画の策定などを定める推進法で、罰則規定はない</td>
       </tr>
       <tr>
         <td><span class="tag tag-ctx">Anthropic Privacy Center</span></td>
@@ -1138,8 +1217,8 @@ CLAUDE.mdに含めるべき内容：
       <span class="hint">AIがコードを書いた後の検証に必要。記載がないと、AIが間違ったコマンドを推測する</span>
     </li>
     <li>
-      <span class="q">CLAUDE.mdに150個以上の指示を詰め込んでいないか？</span>
-      <span class="hint">指示過多はすべての指示の遵守率を一様に下げる</span>
+      <span class="q">CLAUDE.mdが長くなりすぎていないか（目安は200行未満）？</span>
+      <span class="hint">長いほどコンテキストを消費し、指示が守られにくくなる。AGENTS.mdがあれば @AGENTS.md で取り込む</span>
     </li>
     <li>
       <span class="q">コードスニペットではなく、ファイルパスへの参照を使っているか？</span>
@@ -1194,8 +1273,8 @@ CLAUDE.mdに含めるべき内容：
       <span class="hint">シンプルさが複雑さに勝つ。まずはCLAUDE.mdと/clearだけで十分かもしれない</span>
     </li>
     <li>
-      <span class="q">MCPサーバーの接続数が多すぎないか？</span>
-      <span class="hint">20kトークン以上のMCPはコンテキストを圧迫する</span>
+      <span class="q">接続しているMCPサーバーは、信頼できる提供元のものだけか？</span>
+      <span class="hint">外部の情報を取り込むサーバーはプロンプトインジェクションの入口にもなる。使わないものは外す</span>
     </li>
     <li>
       <span class="q">Subagentに適切な権限制限（tools）を設定しているか？</span>
@@ -1207,7 +1286,7 @@ CLAUDE.mdに含めるべき内容：
   <ul class="checklist" data-group="security">
     <li>
       <span class="q">利用しているプランのデータ取り扱いポリシーを確認したか？</span>
-      <span class="hint">個人プラン（Free/Pro/Max）は学習利用がデフォルトでオンの場合がある。Settings → Data Privacy Controls を確認</span>
+      <span class="hint">個人プラン（Free/Pro/Max）は学習利用の可否を自分で選ぶ方式。claude.ai のプライバシー設定で現在の状態を確認</span>
     </li>
     <li>
       <span class="q">プロジェクト内に機密情報（APIキー、本番データ、個人情報）が含まれていないか？</span>
@@ -1226,6 +1305,26 @@ CLAUDE.mdに含めるべき内容：
       <span class="hint">学習利用デフォルトオフ、カスタム保持期間、監査ログ等。業務利用の安全要件を満たす最も現実的な手段</span>
     </li>
   </ul>
+
+  <h3>🤖 G. 任せる範囲 — エージェントに何を許すか</h3>
+  <ul class="checklist" data-group="agent">
+    <li>
+      <span class="q">エージェントに許す操作の範囲（パーミッションモード、許可・拒否ルール）を決めたか？</span>
+      <span class="hint">削除・公開・本番環境への接続など、取り返しのつかない操作は人間の承認を必須にする</span>
+    </li>
+    <li>
+      <span class="q">「完了」をどう確かめるか（テスト、型チェック、手動確認）をエージェントに伝えたか？</span>
+      <span class="hint">合否がはっきり出る確認手段があれば、エージェントは自分で修正のループを回せる</span>
+    </li>
+    <li>
+      <span class="q">外部の文章（Webページ、Issue、他人のドキュメント）を読ませる作業で、権限を絞っているか？</span>
+      <span class="hint">埋め込まれた指示に従ってしまうプロンプトインジェクションがある</span>
+    </li>
+    <li>
+      <span class="q">チェックポイント（/rewind）だけに頼らず、Gitで戻れる状態を保っているか？</span>
+      <span class="hint">Bashコマンドによる変更は巻き戻しの対象外になることがある</span>
+    </li>
+  </ul>
 </section>
 
 <!-- ═══════════════ Keywords ═══════════════ -->
@@ -1241,6 +1340,8 @@ CLAUDE.mdに含めるべき内容：
     <div class="kw-item">コンテキストウィンドウ <span class="kw-en">Context Window</span></div>
     <div class="kw-item">コンパクション <span class="kw-en">Compaction</span></div>
     <div class="kw-item">Plan Mode <span class="kw-en">Planning Mode</span></div>
+    <div class="kw-item">エージェンティック・コーディング <span class="kw-en">Agentic Coding</span></div>
+    <div class="kw-item">AGENTS.md <span class="kw-en">Agent Instructions</span></div>
     <div class="kw-item">トークン <span class="kw-en">Token</span></div>
   </div>
 
@@ -1249,11 +1350,11 @@ CLAUDE.mdに含めるべき内容：
     <div class="kw-item">Skills <span class="kw-en">Agent Skills</span></div>
     <div class="kw-item">サブエージェント <span class="kw-en">Subagents</span></div>
     <div class="kw-item">Hooks <span class="kw-en">Lifecycle Hooks</span></div>
-    <div class="kw-item">スラッシュコマンド <span class="kw-en">Slash Commands</span></div>
+    <div class="kw-item">スラッシュコマンド <span class="kw-en">Commands / Skills</span></div>
     <div class="kw-item">MCP <span class="kw-en">Model Context Protocol</span></div>
     <div class="kw-item">プラグイン <span class="kw-en">Plugins</span></div>
     <div class="kw-item">段階的開示 <span class="kw-en">Progressive Disclosure</span></div>
-    <div class="kw-item">エージェントチーム <span class="kw-en">Agent Teams</span></div>
+    <div class="kw-item">エージェントチーム <span class="kw-en">Agent Teams（実験的機能）</span></div>
   </div>
 
   <h3>開発ツール</h3>
@@ -1278,6 +1379,9 @@ CLAUDE.mdに含めるべき内容：
     <div class="kw-item">managed-settings.json <span class="kw-en">Org Policy File</span></div>
     <div class="kw-item">個人情報保護法 <span class="kw-en">APPI</span></div>
     <div class="kw-item">AI事業者ガイドライン <span class="kw-en">AI Business Guidelines</span></div>
+    <div class="kw-item">プロンプトインジェクション <span class="kw-en">Prompt Injection</span></div>
+    <div class="kw-item">サンドボックス <span class="kw-en">Sandbox</span></div>
+    <div class="kw-item">最小権限 <span class="kw-en">Least Privilege</span></div>
   </div>
 
   <h3>コンセプト・プラクティス</h3>
@@ -1286,7 +1390,7 @@ CLAUDE.mdに含めるべき内容：
     <div class="kw-item">コンテキストエンジニアリング <span class="kw-en">Context Engineering</span></div>
     <div class="kw-item">エージェントループ <span class="kw-en">Agentic Loop</span></div>
     <div class="kw-item">チェックポイント <span class="kw-en">Checkpoints</span></div>
-    <div class="kw-item">ヘッドレスモード <span class="kw-en">Headless Mode</span></div>
+    <div class="kw-item">非対話モード <span class="kw-en">claude -p / Agent SDK</span></div>
     <div class="kw-item">パーミッションモード <span class="kw-en">Permission Mode</span></div>
     <div class="kw-item">計画の外部化 <span class="kw-en">Externalized Planning</span></div>
     <div class="kw-item">イテレーティブ開発 <span class="kw-en">Iterative Development</span></div>
@@ -1295,7 +1399,7 @@ CLAUDE.mdに含めるべき内容：
   <div class="deepdive mt-md">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">知らない用語について体系的に学びたいとき</div>
-    <code onclick="copyPrompt(this)">以下の用語について、Claude Codeを使ったAIコーディングの文脈で教えてください。
+    <code onclick="copyPrompt(this)">以下の用語について、Claude Codeを使ったエージェンティック・コーディング（AIエージェントに計画・実装・テストを任せ、人間が指示と検証を担う開発）の文脈で教えてください。
 
 用語：[ここに用語を入れる]
 
@@ -1319,23 +1423,34 @@ CLAUDE.mdに含めるべき内容：
   <div class="footer-inner">
     <p><strong>公開情報</strong></p>
     <p>
-      バージョン: v0.1.1<br>
-      最終更新: 2026-02-15<br>
+      バージョン: v0.2.0<br>
+      最終更新: 2026-12-13<br>
       更新方針: 必要時に随時更新（単一ページ運用）<br>
     </p>
     <p><strong>関連ガイド</strong></p>
     <p>
-      コードを書く前に考えるべきこと — <a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Vibe Coding Preflight Guide</a><br>
-      「どう作るか」を考える — <a href="https://hirokioshiro.github.io/software_design_guide/" target="_blank" rel="noopener">Software Design Guide</a>
+      コードを書く前に考えるべきこと — <a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Agentic Coding Preflight Guide</a><br>
+      「どう作るか」を考える — <a href="https://hirokioshiro.github.io/software_design_guide/" target="_blank" rel="noopener">ソフトウェア設計のことば</a><br>
+      AIと安全にコードを書くために — <a href="https://hirokioshiro.github.io/vibe_coding_security_guide/" target="_blank" rel="noopener">Agentic Coding Security Guide</a>
     </p>
     <p><strong>参照元</strong></p>
     <p>
-      Anthropic「Claude Code: Best practices for agentic coding」—
-      <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">anthropic.com</a><br>
+      Anthropic「Best practices for Claude Code」—
+      <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">code.claude.com</a><br>
       Anthropic「Claude Code Documentation」—
       <a href="https://code.claude.com/docs" target="_blank" rel="noopener">code.claude.com</a><br>
       Anthropic「Extend Claude Code」—
       <a href="https://code.claude.com/docs/en/features-overview" target="_blank" rel="noopener">Features Overview</a><br>
+      Anthropic「Set up Claude Code」—
+      <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Setup</a><br>
+      Anthropic「How Claude remembers your project」—
+      <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Memory</a><br>
+      Anthropic「Permissions」「Sandboxing」「Checkpointing」—
+      <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Permissions</a>・
+      <a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener">Sandboxing</a>・
+      <a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">Checkpointing</a><br>
+      Anthropic「Data usage」—
+      <a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener">Data usage</a><br>
       Anthropic「Skill authoring best practices」—
       <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Skills Best Practices</a><br>
       Anthropic「Customize Claude Code with plugins」—
@@ -1350,7 +1465,8 @@ CLAUDE.mdに含めるべき内容：
       <a href="https://rosmur.github.io/claudecode-best-practices/" target="_blank" rel="noopener">GitHub Pages</a>
     </p>
     <p style="margin-top:16px;">
-      本ガイドは「Vibe Coding Preflight Guide」の続編として、前編で整理した設計・要件の知識をAIにどう伝え、どう協働するかを実践面からまとめたものです。
+      本ガイドは「Agentic Coding Preflight Guide」（旧称「Vibe Coding Preflight Guide」）の続編として、前編で整理した設計・要件の知識をAIにどう伝え、どう協働するかを実践面からまとめたものです。
+      v0.2.0で、前編の改称にあわせてエージェンティック・コーディングを前提とした内容（権限・サンドボックス、チェックポイント、検証の組み込み、AGENTS.mdとの関係など）に更新し、Claude Codeの仕様変更に合わせて古い記述を修正しました。
       内容はAnthropic公式ドキュメントおよびコミュニティの実践知見に基づいています。
       Claude Codeは急速に進化しているため、最新情報は公式ドキュメントを確認してください。
     </p>
